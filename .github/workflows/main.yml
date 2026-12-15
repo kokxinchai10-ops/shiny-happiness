@@ -1,0 +1,30 @@
+name: Daily AI Bot
+
+on:
+  # 支持随时在网页上手动点击按钮立刻测试
+  workflow_dispatch:
+  # 每天马来西亚时间早上 08:00 自动运行（UTC 00:00 = UTC+8 早上 08:00）
+  schedule:
+    - cron: '0 0 * * *'
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 获取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装 requests 库
+        run: pip install requests
+
+      - name: 运行机器人
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python main.pys.PY
