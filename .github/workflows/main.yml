@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   # 每天马来西亚时间早上 08:00 自动运行（UTC 00:00 = UTC+8 早上 08:00）
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '17 0 * * *'
 
 jobs:
   run-bot:
