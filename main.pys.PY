@@ -4,7 +4,7 @@ import requests
 
 # 从 GitHub 加密保险箱读取通行证
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
-CHAT_ID = os.environ.get("CHAT_ID")
+CHAT_ID = os.environ.get("CHATXIN_ID")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 # 1. 抓取真实科技新闻头条（使用 Hacker News 官方最新热门源）
